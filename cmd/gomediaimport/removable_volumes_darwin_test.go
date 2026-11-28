@@ -8,6 +8,7 @@ import (
 	"golang.org/x/sys/unix"
 )
 
+// Validates: GMI-064
 func TestDarwinIsRemovableVolumeCandidate(t *testing.T) {
 	tests := []struct {
 		name        string

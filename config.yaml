@@ -20,7 +20,7 @@ destination_directory: "/path/to/your/destination/directory"
 # label, all matching volumes are imported.
 #
 # removable_volumes:
-#   MEMCARD: {}
+#   CAMERA: {}
 #   "1234567890":
 #     destination_directory: "/path/to/custom/destination"
 
