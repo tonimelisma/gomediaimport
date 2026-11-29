@@ -27,8 +27,8 @@ github.com/rogpeppe/go-internal v1.16.0/go.mod h1:DrUVZyrJU+txYW5/1kwtXQSMFio52Z
 github.com/stretchr/testify v1.2.2/go.mod h1:a8OnRcib4nhh0OaRAV+Yts87kKdq0PP7pXfy6kDkUVs=
 github.com/stretchr/testify v1.7.0 h1:nwc3DEeHmmLAfoZucVR881uASk0Mfjw8xYJ99tb5CcY=
 github.com/stretchr/testify v1.7.0/go.mod h1:6Fq8oRcR53rry900zMqJjRRixrwX3KX962/h/Wwjteg=
-github.com/tonimelisma/videometa v0.2.0 h1:mP/P9yUpqIiPS7Zry48kMBIPsOC9kn6D1jI8gN3ISd0=
-github.com/tonimelisma/videometa v0.2.0/go.mod h1:9rU9S7Wn+WZvQ8lX7n/VC7kV9of7ZqkOyrw9qlJ0SXA=
+github.com/tonimelisma/videometa v0.3.4 h1:UheStauuUbP+nyYh2GCGGzs2Yk34+J1FM9PhxRwerHA=
+github.com/tonimelisma/videometa v0.3.4/go.mod h1:ysMCLSZ6EdWANRWYSY3bI/Vywg3VyxuHYWhQ1Siyg3U=
 golang.org/x/sys v0.50.0 h1:dkKZEFTEKaLr1sjhs0WiKqoi8Jj5nHbS3Njmx1UoMJs=
 golang.org/x/sys v0.50.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
 golang.org/x/text v0.43.0 h1:1QivrlhwAsnMOcqgOdl9my7s9OyZl8O5/UGUTJVXoWc=

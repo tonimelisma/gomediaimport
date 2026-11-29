@@ -1,5 +1,10 @@
 # Changelog
 
+## [v3.0.8] - 2026-11-28
+
+### Changed
+- Video metadata is read with videometa v0.3.4 (was v0.2.0), which reads Canon and Panasonic clips and Sony GPS more accurately; the videometa versions before v0.3.3 are retracted.
+
 ## [v3.0.6] - 2026-11-28
 
 ### Fixed
