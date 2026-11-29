@@ -7,7 +7,7 @@ require (
 	github.com/bep/imagemeta v1.1.2
 	github.com/cespare/xxhash/v2 v2.3.0
 	github.com/mattn/go-isatty v0.0.24
-	github.com/tonimelisma/videometa v0.2.0
+	github.com/tonimelisma/videometa v0.3.4
 	golang.org/x/sys v0.50.0
 	gopkg.in/yaml.v3 v3.0.1
 )
