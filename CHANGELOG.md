@@ -1,5 +1,10 @@
 # Changelog
 
+## [v3.0.6] - 2026-11-28
+
+### Fixed
+- A failed `--auto-eject` is an error: it is reported even with `--quiet`, says the files were imported, and the command exits 1 instead of 0.
+
 ## [v3.0.5] - 2026-11-28
 
 ### Fixed

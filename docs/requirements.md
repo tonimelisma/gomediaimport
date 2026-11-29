@@ -100,6 +100,8 @@ renumbered. Future work lives in GitHub issues.
   on Linux, `udisksctl unmount`. [verified]
 - **GMI-055** Where `auto_eject` is set, the importer shall eject the source only after planning,
   copying, original deletion and artifact cleanup all succeeded. [verified]
+- **GMI-056** If the auto-eject fails, then the importer shall report it, even under `--quiet`,
+  saying the files were imported, and exit non-zero. [verified]
 
 ## Removable volumes
 

@@ -1,6 +1,7 @@
 package main
 
 import (
+	"errors"
 	"os"
 	"path/filepath"
 	"strings"
@@ -146,5 +147,26 @@ func TestAutoEjectSkippedAfterAnyPhaseFails(t *testing.T) {
 				t.Fatalf("eject was called %d times after the %s phase failed", ejectCalls, tt.name)
 			}
 		})
+	}
+}
+
+// Validates: GMI-056
+func TestAutoEjectFailureIsAnError(t *testing.T) {
+	sourceDir := t.TempDir()
+	destDir := t.TempDir()
+	writeTestArtifact(t, sourceDir, "live.jpg")
+	cfg := autoEjectConfig(sourceDir, destDir) // Quiet: the error must still come back to be printed
+
+	err := importMediaEjecting(cfg, func(string) error { return errors.New("resource busy") })
+	if err == nil {
+		t.Fatal("import with a failed eject returned nil, want an error (exit code 1)")
+	}
+	for _, want := range []string{"failed to eject " + sourceDir, "resource busy", "files were imported"} {
+		if !strings.Contains(err.Error(), want) {
+			t.Errorf("error %q does not contain %q", err, want)
+		}
+	}
+	if _, statErr := os.Stat(filepath.Join(destDir, "live.jpg")); statErr != nil {
+		t.Errorf("the import itself should have completed: %v", statErr)
 	}
 }

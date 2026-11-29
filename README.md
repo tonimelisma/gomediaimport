@@ -68,7 +68,7 @@ gomediaimport volumes add ID [--dest DEST] [--config CONFIG]
 - `-q, --quiet`: Suppress all non-error output (forces verbose off)
 - `--dry-run`: Preview what would happen without making any changes
 - `--delete-originals`: After a successful import, delete imported originals, configured sidecars, recognized source trash, Sony XAVC thumbnail/XML companions, and AppleDouble files
-- `--auto-eject`: Eject the source drive after a fully successful import (default: `false`). Uses `diskutil eject` on macOS, `udisksctl unmount` on Linux.
+- `--auto-eject`: Eject the source drive after a fully successful import (default: `false`). Uses `diskutil eject` on macOS, `udisksctl unmount` on Linux. If ejecting fails, the command reports it (even with `--quiet`) and exits 1; the files are already imported.
 - `--check-disk-space`: Check for sufficient free disk space on the destination before importing (default: `true`). Use `--check-disk-space=false` to disable.
 - `--sidecar-default ACTION`: Default action for sidecar file types: `ignore`, `copy`, or `delete` (default: `delete`)
 - `--workers N`: Number of concurrent copy workers (default: 4)

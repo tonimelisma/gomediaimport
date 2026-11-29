@@ -70,6 +70,7 @@ func importMedia(cfg config) error {
 
 // importMediaEjecting runs the import phases in order and calls eject only after planning,
 // copying, original deletion and artifact cleanup all succeeded; any earlier error returns first.
+// A failed eject is returned as an error too.
 func importMediaEjecting(cfg config, eject func(sourceDir string) error) error {
 	if cfg.Verbose {
 		printConfig(cfg)
@@ -121,7 +122,9 @@ func importMediaEjecting(cfg config, eject func(sourceDir string) error) error {
 	}
 
 	if cfg.AutoEject {
-		_ = ejectAfterImport(cfg.SourceDir, cfg.Quiet, eject)
+		if err := ejectAfterImport(cfg.SourceDir, cfg.Quiet, eject); err != nil {
+			return err
+		}
 	}
 
 	return nil
@@ -367,11 +370,9 @@ func ejectAfterImport(sourceDir string, quiet bool, eject func(sourceDir string)
 	if !quiet {
 		fmt.Printf("Attempting auto-eject for %s...\n", sourceDir)
 	}
+	// The error is returned, not printed, so it reaches stderr and exit code 1 even under --quiet.
 	if err := eject(sourceDir); err != nil {
-		if !quiet {
-			fmt.Fprintf(os.Stderr, "Warning: eject failed for %s: %v\n", sourceDir, err)
-		}
-		return err
+		return fmt.Errorf("failed to eject %s (all files were imported; eject it manually): %w", sourceDir, err)
 	}
 	if !quiet {
 		fmt.Printf("Ejected %s successfully.\n", sourceDir)
