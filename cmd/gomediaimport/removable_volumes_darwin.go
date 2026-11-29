@@ -7,7 +7,6 @@ import (
 	"fmt"
 	"path/filepath"
 	"strings"
-	"unsafe"
 
 	"golang.org/x/sys/unix"
 )
@@ -58,28 +57,13 @@ func darwinIsRemovableVolumeCandidate(mountPath, mountedFrom string, flags uint3
 }
 
 func darwinVolumeLabel(mountPath string) (string, error) {
-	path, err := unix.BytePtrFromString(mountPath)
-	if err != nil {
-		return "", err
-	}
-
 	attrList := unix.Attrlist{
 		Bitmapcount: unix.ATTR_BIT_MAP_COUNT,
 		Volattr:     unix.ATTR_VOL_INFO | unix.ATTR_VOL_NAME,
 	}
 	buf := make([]byte, 4096)
-	// x/sys/unix exports no getattrlist wrapper, so this is a raw syscall (#11).
-	_, _, errno := unix.Syscall6(
-		unix.SYS_GETATTRLIST, //nolint:staticcheck // SA1019: no libSystem wrapper is exported (#11)
-		uintptr(unsafe.Pointer(path)),
-		uintptr(unsafe.Pointer(&attrList)),
-		uintptr(unsafe.Pointer(&buf[0])),
-		uintptr(len(buf)),
-		0,
-		0,
-	)
-	if errno != 0 {
-		return "", errno
+	if err := getattrlist(mountPath, &attrList, buf); err != nil {
+		return "", err
 	}
 	if len(buf) < 12 {
 		return "", fmt.Errorf("getattrlist buffer too small")

@@ -37,7 +37,8 @@ mounted removable volume into a destination directory. All Go code is one `main`
   label-based volume workflow ([ADR 0002](adr/0002-label-only-removable-volume-selectors.md)).
   `volumes list` discovers mounted removable volumes, `volumes add` saves a mounted label in
   `removable_volumes`, and a plain `gomediaimport` imports every mounted volume whose label is
-  saved. Discovery is no-cgo: macOS uses `Getfsstat` plus `getattrlist`, accepting
+  saved. Discovery is no-cgo: macOS uses `Getfsstat` plus libSystem's `getattrlist` (bound through a
+  trampoline in `getattrlist_darwin.{go,s}`, since x/sys exports no wrapper), accepting
   `MNT_REMOVABLE` volumes and local `/Volumes/...` device mounts; Linux uses
   `/proc/self/mountinfo`, `/sys/dev/block` and `/dev/disk/by-label`.
 - `cmd/gomediaimport/metadata.go`: image EXIF/XMP through `bep/imagemeta` (callback API,

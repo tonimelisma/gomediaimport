@@ -122,6 +122,8 @@ renumbered. Future work lives in GitHub issues.
 - **GMI-065** On Linux, the importer shall discover removable volumes from
   `/proc/self/mountinfo`, `/sys/dev/block` and `/dev/disk/by-label`.
   unverified: needs real removable block devices; the discovery is exercised only by hand.
+- **GMI-066** On macOS, the importer shall label a removable volume with its volume name, read
+  through libSystem's `getattrlist`, rather than its mount directory's name. [verified]
 
 ## Releases
 

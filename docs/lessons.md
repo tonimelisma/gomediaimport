@@ -17,5 +17,4 @@ CLAUDE.md.
 
 ## Open problems
 
-- macOS volume labels are read with a raw `getattrlist` syscall that x/sys marks deprecated
-  (#11).
+None.
