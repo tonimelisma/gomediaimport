@@ -1,5 +1,10 @@
 # Changelog
 
+## [v3.0.5] - 2026-11-28
+
+### Fixed
+- A picture with no EXIF/XMP date is dated by its modification time again, instead of 0001-01-01 (which filed it under `0001/01` and named it `00010101_000000` with `rename_by_date_time`). `--verbose` names each file dated by its modification time.
+
 ## [v3.0.2] - 2026-11-27
 
 ### Added

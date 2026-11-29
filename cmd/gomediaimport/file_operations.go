@@ -148,6 +148,8 @@ func enumerateFiles(sourceDir string, cfg config) (enumerationResult, error) {
 		if err == nil {
 			fileInfo.CreationDateTime = extractedMetadata.CreationDateTime
 			fileInfo.VideoMetadata = extractedMetadata.VideoMetadata
+		} else if cfg.Verbose {
+			fmt.Printf("Using modification time for %s: %v\n", path, err)
 		}
 
 		result.Files = append(result.Files, fileInfo)

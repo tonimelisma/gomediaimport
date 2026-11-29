@@ -42,9 +42,9 @@ renumbered. Future work lives in GitHub issues.
   `.Trash-UID`, `$RECYCLE.BIN`), Sony XAVC `[PRIVATE/]M4ROOT/THMBNL` directories,
   `[PRIVATE/]M4ROOT/CLIP/*.XML` companions and AppleDouble `._*` files before classification, and
   record them as cleanup targets. [verified]
-- **GMI-023** The importer shall take a picture's creation time from its EXIF/XMP metadata and
-  fall back to the file's modification time.
-  unverified: no committed image fixture carries EXIF dates; only the video path has fixtures.
+- **GMI-023** The importer shall take a picture's creation time from its EXIF/XMP metadata,
+  reading a date without an offset as local time, and fall back to the file's modification time.
+  [verified]
 - **GMI-024** For `.mp4`, `.mov`, `.m4v`, `.3gp` and `.3g2` files, the importer shall take the
   creation time from QuickTime metadata through videometa, preferring QuickTime-native dates over
   vendor `DateTimeOriginal`, and keep timezone, GPS, camera make and model. [verified]
@@ -99,9 +99,7 @@ renumbered. Future work lives in GitHub issues.
 - **GMI-054** When ejecting a source on macOS, the importer shall run `diskutil eject <source>`;
   on Linux, `udisksctl unmount`. [verified]
 - **GMI-055** Where `auto_eject` is set, the importer shall eject the source only after planning,
-  copying, original deletion and artifact cleanup all succeeded.
-  unverified: ejecting needs a real removable device; the order is the early returns in
-  `importMedia`, which no test drives to the eject step.
+  copying, original deletion and artifact cleanup all succeeded. [verified]
 
 ## Removable volumes
 

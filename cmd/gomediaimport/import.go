@@ -62,8 +62,15 @@ func printConfig(cfg config) {
 	fmt.Println("Copy workers:", effectiveWorkers(cfg.Workers))
 }
 
-// importMedia handles the main functionality of the program
+// importMedia imports cfg.SourceDir into cfg.DestDir, ejecting the source with ejectDrive when
+// auto_eject is set.
 func importMedia(cfg config) error {
+	return importMediaEjecting(cfg, ejectDrive)
+}
+
+// importMediaEjecting runs the import phases in order and calls eject only after planning,
+// copying, original deletion and artifact cleanup all succeeded; any earlier error returns first.
+func importMediaEjecting(cfg config, eject func(sourceDir string) error) error {
 	if cfg.Verbose {
 		printConfig(cfg)
 	}
@@ -114,7 +121,7 @@ func importMedia(cfg config) error {
 	}
 
 	if cfg.AutoEject {
-		_ = ejectAfterImport(cfg.SourceDir, cfg.Quiet)
+		_ = ejectAfterImport(cfg.SourceDir, cfg.Quiet, eject)
 	}
 
 	return nil
@@ -356,11 +363,11 @@ func printSourceArtifactSummary(targets []sourceCleanupTarget, action string) {
 	}
 }
 
-func ejectAfterImport(sourceDir string, quiet bool) error {
+func ejectAfterImport(sourceDir string, quiet bool, eject func(sourceDir string) error) error {
 	if !quiet {
 		fmt.Printf("Attempting auto-eject for %s...\n", sourceDir)
 	}
-	if err := ejectDrive(sourceDir); err != nil {
+	if err := eject(sourceDir); err != nil {
 		if !quiet {
 			fmt.Fprintf(os.Stderr, "Warning: eject failed for %s: %v\n", sourceDir, err)
 		}

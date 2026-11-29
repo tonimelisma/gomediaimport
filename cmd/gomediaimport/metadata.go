@@ -116,8 +116,9 @@ func extractImageDateTime(filePath string, format imagemeta.ImageFormat) (time.T
 		return time.Time{}, fmt.Errorf("error decoding metadata: %v", err)
 	}
 
+	// GetDateTime returns the zero time without an error when no date tag is present.
 	t, err := tags.GetDateTime()
-	if err != nil {
+	if err != nil || t.IsZero() {
 		return time.Time{}, fmt.Errorf("no valid date found in image metadata")
 	}
 

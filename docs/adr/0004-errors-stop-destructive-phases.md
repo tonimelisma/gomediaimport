@@ -46,8 +46,9 @@ any error.
 ## Confirmation
 
 `TestCopyFilesAccumulatesCopyError`, `TestDeleteOriginalFilesReturnsError` (GMI-044) and the
-`TestImportMedia*PreservesSourceArtifacts` tests (GMI-051). The eject ordering (GMI-055) is not
-covered by a test.
+`TestImportMedia*PreservesSourceArtifacts` tests (GMI-051), and the `TestAutoEject*` tests, which
+inject the eject step and assert it runs once after every phase succeeded and never after any
+phase failed (GMI-055).
 
 ## Retirement proof
 

@@ -22,7 +22,8 @@ mounted removable volume into a destination directory. All Go code is one `main`
   destination paths, checksum, creation time, optional `VideoMetadata`, media category, status)
   are the central types. `importMedia()` runs enumeration, `planDestinations()`, `copyFiles()`,
   `deleteOriginalFiles()`, `cleanupSourceArtifacts()`, `printSummary()` and
-  `ejectAfterImport()`; an error in planning, copying, deletion or cleanup stops every later
+  `ejectAfterImport()` (`importMediaEjecting()` takes the eject function, so tests replace
+  `ejectDrive`); an error in planning, copying, deletion or cleanup stops every later
   destructive phase and the eject ([ADR 0004](adr/0004-errors-stop-destructive-phases.md)).
   `planDestinations()` plans in two passes (non-sidecars, then sidecars); date-time renames first
   sort by capture time and natural source-filename order, so same-second suffixes follow the

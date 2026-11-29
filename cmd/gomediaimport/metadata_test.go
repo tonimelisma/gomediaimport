@@ -345,3 +345,47 @@ func TestSidecarDefaultsMPLAndCPI(t *testing.T) {
 		}
 	}
 }
+
+// Validates: GMI-023
+func TestImageCreationTimeFromEXIFWithModTimeFallback(t *testing.T) {
+	dir := t.TempDir()
+	modTime := time.Date(2024, 3, 1, 9, 0, 0, 0, time.UTC)
+
+	// exif_datetimeoriginal.jpg is a generated 8x8 grey JPEG whose only metadata is
+	// DateTimeOriginal 2021:06:15 14:30:45.
+	withEXIF := copyFixtureToTempDir(t, dir, "exif_datetimeoriginal.jpg", "with_exif.jpg")
+	withoutEXIF := filepath.Join(dir, "without_exif.jpg")
+	if err := os.WriteFile(withoutEXIF, []byte("not a real jpeg"), 0644); err != nil {
+		t.Fatal(err)
+	}
+	for _, path := range []string{withEXIF, withoutEXIF} {
+		if err := os.Chtimes(path, modTime, modTime); err != nil {
+			t.Fatal(err)
+		}
+	}
+
+	metadata, err := extractMetadata(FileInfo{SourceDir: dir, SourceName: "with_exif.jpg", FileType: JPEG, MediaCategory: ProcessedPicture})
+	if err != nil {
+		t.Fatalf("extractMetadata(with_exif.jpg): %v", err)
+	}
+	// EXIF DateTimeOriginal carries no offset; it is read as the machine's local wall time.
+	wantEXIF := time.Date(2021, 6, 15, 14, 30, 45, 0, time.Local)
+	if !metadata.CreationDateTime.Equal(wantEXIF) {
+		t.Fatalf("extractMetadata(with_exif.jpg) = %v, want %v", metadata.CreationDateTime, wantEXIF)
+	}
+
+	result, err := enumerateFiles(dir, config{SidecarDefault: SidecarDelete})
+	if err != nil {
+		t.Fatalf("enumerateFiles: %v", err)
+	}
+	got := map[string]time.Time{}
+	for _, file := range result.Files {
+		got[file.SourceName] = file.CreationDateTime
+	}
+	if !got["with_exif.jpg"].Equal(wantEXIF) {
+		t.Errorf("with_exif.jpg creation time = %v, want the EXIF DateTimeOriginal %v", got["with_exif.jpg"], wantEXIF)
+	}
+	if !got["without_exif.jpg"].Equal(modTime) {
+		t.Errorf("without_exif.jpg creation time = %v, want the modification time %v", got["without_exif.jpg"], modTime)
+	}
+}
