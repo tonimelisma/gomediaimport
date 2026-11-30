@@ -216,8 +216,7 @@ Contributions are welcome! Please:
 1. Fork the repository
 2. Create a branch for your feature or fix
 3. Write tests to cover your changes
-4. Ensure `script/verify` passes
-5. Submit a pull request
+4. Submit a pull request; CI runs the full check (`script/verify`)
 
 ## License
 

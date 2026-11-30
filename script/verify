@@ -1,7 +1,8 @@
 #!/bin/sh
 # Everything CI checks, in one command: formatting, vet for both release platforms, the
 # race-enabled test suite, golangci-lint (which includes staticcheck), the vulnerability scan,
-# the release-version tests and the requirement/doc traceability check. Run before every push.
+# the release-version and ci-tested-tree tests and the requirement/doc traceability check. CI
+# runs it; sessions run only the tests they touched (see CLAUDE.md, Increment lifecycle).
 # CI runs this on Linux and on macOS, so each platform's files are tested and linted on it.
 set -eu
 cd "$(dirname "$0")/.."
@@ -17,4 +18,5 @@ go test -race ./...
 go run github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.15.0 run ./...
 go run golang.org/x/vuln/cmd/govulncheck@v1.10.0 ./...
 script/release-version_test.sh
+script/ci-tested-tree_test.sh
 script/process-check
